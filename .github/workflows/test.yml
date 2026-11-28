@@ -1,29 +1,26 @@
 name: Test
-permissions:
-  contents: read
+
 on:
   push:
     branches: [main, develop]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
 jobs:
   test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-      - name: Test
-        run: go test -race -coverprofile=coverage.out ./...
-      - name: Cross-compile
-        run: |
-          GOOS=linux GOARCH=arm64 go build ./...
-          GOOS=darwin GOARCH=arm64 go build ./...
-      # v8 action targets golangci-lint v2 (v6 installs v1, which rejects the v2
-      # config). Default binary install mode fetches a prebuilt static binary,
-      # so the linter version is decoupled from the repo's Go toolchain (latest
-      # golangci-lint needs Go >= 1.25; go.mod here targets 1.26.4).
-      - uses: golangci/golangci-lint-action@v9
-        with:
-          version: latest
+    name: test
+    uses: taihen/.github/.github/workflows/go-ci.yml@v1
+    with:
+      # Same steps as before the migration: test with coverage, cross-compile
+      # both targets, golangci-lint. tidy/gofmt/vet/build stay off because this
+      # repo never ran them.
+      test-args: "-race -coverprofile=coverage.out ./..."
+      cross-compile: "linux/arm64 darwin/arm64"
+      lint: true
+      mod-tidy: false
+      gofmt: false
+      vet: false
+      build: false
