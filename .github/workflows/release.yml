@@ -12,4 +12,4 @@ jobs:
   release:
     name: release
     # Pinned by SHA, not by tag: this job holds contents:write and packages:write.
-    uses: taihen/.github/.github/workflows/go-release-goreleaser.yml@539ede95f1b3415f48c9025b58a9a606f1e08fbe # v1.0.0
+    uses: taihen/.github/.github/workflows/go-release-goreleaser.yml@d208b8abb127c84723d456ae30825fe78088a830 # v1.1.0
